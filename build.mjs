@@ -2,12 +2,15 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const read = (p) => readFileSync(join(here, p), "utf8");
 const json = (p) => JSON.parse(read(p));
 
 const site = json("data/site.json");
+// Content hash in the URL so browsers never keep a stale stylesheet or script.
+const assetVersion = (p) => createHash("sha1").update(read(p)).digest("hex").slice(0, 8);
 const dates = json("data/dates.json");
 const program = json("data/program.json");
 
@@ -241,8 +244,8 @@ function render(page) {
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(pageTitle)}">
 <meta property="og:description" content="${esc(description)}">
-<link rel="stylesheet" href="${rootLinks}style.css">
-<script src="${rootLinks}site.js" defer></script>
+<link rel="stylesheet" href="${rootLinks}style.css?v=${assetVersion("static/style.css")}">
+<script src="${rootLinks}site.js?v=${assetVersion("static/site.js")}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>

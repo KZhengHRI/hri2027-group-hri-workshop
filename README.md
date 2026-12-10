@@ -1,6 +1,6 @@
 # Group Human-Robot Interaction: In the Lab and Real-World
 
-Website for the half-day workshop at HRI 2027 (March 8, 2027, Santa Clara, CA).
+Website for the half-day workshop at the ACM/IEEE International Conference on Human Robot Interaction (HRI 2027), March 8, 2027, Santa Clara, CA.
 
 Static site with no dependencies. `build.mjs` turns the files in `data/` and `content/` into plain HTML in `dist/`. GitHub Actions builds and deploys it to GitHub Pages on every push to `main`.
 
@@ -10,13 +10,14 @@ Static site with no dependencies. `build.mjs` turns the files in `data/` and `co
 |---|---|
 | Submission form, mailing list, or contact email links | `data/site.json` (empty values show a "coming soon" sentence) |
 | Any date (home, call page, dates list, strike-through, banner) | `data/dates.json` |
-| Organizer names, titles, bios, homepage links | `data/organizers.json` |
-| Speaker bios and talk titles | `data/speakers.json` |
+| Organizer and speaker bios and headshots | `people/organizers/<name>/` and `people/speakers/<name>/` (see `people/README.txt`) |
+| Organizer and speaker names, titles, homepage links, talk titles | `data/organizers.json`, `data/speakers.json` |
+| Home page concept figure | `static/images/hero.jpg` (also `.png`, `.webp`), and its alt text as `heroAlt` in `data/site.json` |
 | Schedule rows | `data/program.json` |
 | Page prose and FAQ | `content/*.html` |
 | Look and feel | `static/style.css` |
 
-Headshots: add `static/images/<name>.jpg` (or `.png`, `.jpeg`, `.webp`) where `<name>` is the lowercase, hyphenated name without accents, for example `marynel-vazquez.jpg` or `malte-jung.jpg`. Pictures are used automatically; people without one show initials. Resize to about 400 x 400 pixels first.
+Headshots go in each person's folder under `people/`, as `photo.jpg`. People without one show initials.
 
 ## Build and preview
 

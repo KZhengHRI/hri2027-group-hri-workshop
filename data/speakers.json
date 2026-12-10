@@ -1,18 +1,14 @@
 [
   {
     "name": "Malte Jung",
-    "id": "malte-jung",
     "title": "Associate Professor of Information Science, Cornell University",
     "talkTitle": "to be announced",
-    "url": "http://mjung.infosci.cornell.edu",
-    "bio": "Malte Jung directs the Robots in Groups Lab at Cornell University. His research looks at the interpersonal dynamics of groups and teams and at how machines can shape them. His work includes studies of how a robot's behavior changes the way team members talk to one another, research on conflict and fairness in human-robot teams, and reviews of the research on robots in groups and teams. He co-organized the \"Robots in Groups and Teams\" workshop at CSCW 2017."
+    "url": "http://mjung.infosci.cornell.edu"
   },
   {
     "name": "Hadas Erel",
-    "id": "hadas-erel",
     "title": "Assistant Professor, Reichman University",
     "talkTitle": "to be announced",
-    "url": "",
-    "bio": "Hadas Erel studies how social-cognitive tendencies shape the way people engage with robots. She develops methods and measures for capturing people's experiences with robots, and she investigates what follows when people attribute social meaning to robot behavior, including the benefits for wellbeing and the possible negative effects. Her talk will look at how robot behaviors can shape the behavior of human groups, for better and for worse, and at the methods and metrics she uses in her research on group interaction."
+    "url": ""
   }
 ]

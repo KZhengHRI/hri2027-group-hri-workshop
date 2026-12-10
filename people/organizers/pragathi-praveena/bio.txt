@@ -1,0 +1,1 @@
+Pragathi takes a group-centered approach to human-robot interaction, treating group dynamics as a primary design concern when robots interact with several people. Her work develops systems, representations, and evaluations that help robots preserve and enrich interactions between people.

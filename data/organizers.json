@@ -1,74 +1,14 @@
 [
-  {
-    "name": "Nicole Salomons",
-    "title": "Assistant Professor, Department of Computing, Imperial College London, UK",
-    "url": "https://www.nicolesalomons.com",
-    "bio": "Nicole's research focuses on robots that shape human interactions in complex and changing environments during day-to-day tasks. She designs robots that build models of their users and give personalized feedback to support long-term skill learning."
-  },
-  {
-    "name": "Kumar Akash",
-    "title": "Principal Scientist, Honda Research Institute USA",
-    "url": "",
-    "bio": "Akash works on computational models of trust in human-machine interaction and, more recently, on agents that encourage prosocial behavior between people. He is the corresponding organizer for the workshop."
-  },
-  {
-    "name": "Na Du",
-    "title": "Assistant Professor, Department of Informatics and Networked Systems, University of Pittsburgh, USA",
-    "url": "https://nadu-pitt.github.io",
-    "bio": "Na's research covers human-robot interaction, human-AI teaming, and explainable AI. She publishes regularly at HRI and CHI."
-  },
-  {
-    "name": "Sarah Gillet",
-    "title": "SERC Wallenberg Postdoctoral Fellow, Personal Robots Group, MIT Media Lab, USA",
-    "url": "https://sarahgillet.com",
-    "bio": "Sarah's research aims to advance autonomous social robots that can interact with several people and support interactions between them. She develops algorithms and interaction methods for social robots and studies how these technologies shape people's experiences."
-  },
-  {
-    "name": "Hifza Javed",
-    "title": "Senior Scientist, Honda Research Institute USA",
-    "url": "",
-    "bio": "Hifza's research is on robot-assisted social mediation and on modeling how people perceive one another in group settings. She co-authored a scoping review on robots that facilitate groups and led the Robots for Communities workshop at HRI 2026."
-  },
-  {
-    "name": "Mengyao Li",
-    "title": "Assistant Professor, School of Psychology, Georgia Institute of Technology, USA",
-    "url": "https://psychology.gatech.edu/people/mengyao-li",
-    "bio": "Mengyao studies human factors, teaming among humans, AI, and robots, and trust in automation. Her work includes research on how trust spreads socially between people in teams that include an artificial agent."
-  },
-  {
-    "name": "Shashank Mehrotra",
-    "title": "Senior Scientist, Honda Research Institute USA",
-    "url": "",
-    "bio": "Shashank's research concerns human-AI interaction, trust, and prosocial behavior."
-  },
-  {
-    "name": "Pragathi Praveena",
-    "title": "Assistant Professor, Information Sciences and Technology, George Mason University, USA",
-    "url": "https://pragathipraveena.com",
-    "bio": "Pragathi takes a group-centered approach to human-robot interaction, treating group dynamics as a primary design concern when robots interact with several people. Her work develops systems, representations, and evaluations that help robots preserve and enrich interactions between people."
-  },
-  {
-    "name": "Sarah Sebo",
-    "title": "Assistant Professor, Department of Electrical Engineering and Computer Science, University of Kansas, USA",
-    "url": "https://www.sarahsebo.com",
-    "bio": "Sarah investigates how robots shape the social dynamics of the groups they are part of, influencing trust, inclusion, and the relationships that form among people. She has studied these dynamics in collaborative teams, in educational settings with children, and with families at home."
-  },
-  {
-    "name": "Micol Spitale",
-    "title": "Assistant Professor, Department of Electronics, Information and Bioengineering, Politecnico di Milano, Italy",
-    "url": "https://spitale.faculty.polimi.it",
-    "bio": "Micol's research spans social signal processing, human-robot interaction, and affective computing, with a focus on socially and emotionally adaptive robots. Her work includes group human-robot interaction and how robots can adapt to the social and emotional dynamics of a group."
-  },
-  {
-    "name": "Marynel Vázquez",
-    "title": "Assistant Professor, Department of Computer Science, Yale University, USA",
-    "url": "https://www.marynel.net",
-    "bio": "Marynel's research focuses on the social competence of robots: their ability to perceive, reason about, and generate appropriate behavior during interactions with people. Her work often involves group interactions in places such as workplaces and homes."
-  },
-  {
-    "name": "Zhaobo Zheng",
-    "title": "Senior Scientist, Honda Research Institute USA",
-    "url": "",
-    "bio": "Zhaobo's research is on estimating human states from multimodal signals during interaction. He co-organized the Workshop on Collective States in Multimodal Interaction at ICMI 2026."
-  }
+  { "name": "Nicole Salomons", "title": "Assistant Professor, Department of Computing, Imperial College London, UK", "url": "https://www.nicolesalomons.com" },
+  { "name": "Kumar Akash", "title": "Principal Scientist, Honda Research Institute USA", "url": "" },
+  { "name": "Na Du", "title": "Assistant Professor, Department of Informatics and Networked Systems, University of Pittsburgh, USA", "url": "https://nadu-pitt.github.io" },
+  { "name": "Sarah Gillet", "title": "SERC Wallenberg Postdoctoral Fellow, Personal Robots Group, MIT Media Lab, USA", "url": "https://sarahgillet.com" },
+  { "name": "Hifza Javed", "title": "Senior Scientist, Honda Research Institute USA", "url": "" },
+  { "name": "Mengyao Li", "title": "Assistant Professor, School of Psychology, Georgia Institute of Technology, USA", "url": "https://psychology.gatech.edu/people/mengyao-li" },
+  { "name": "Shashank Mehrotra", "title": "Senior Scientist, Honda Research Institute USA", "url": "" },
+  { "name": "Pragathi Praveena", "title": "Assistant Professor, Information Sciences and Technology, George Mason University, USA", "url": "https://pragathipraveena.com" },
+  { "name": "Sarah Sebo", "title": "Assistant Professor, Department of Electrical Engineering and Computer Science, University of Kansas, USA", "url": "https://www.sarahsebo.com" },
+  { "name": "Micol Spitale", "title": "Assistant Professor, Department of Electronics, Information and Bioengineering, Politecnico di Milano, Italy", "url": "https://spitale.faculty.polimi.it" },
+  { "name": "Marynel Vázquez", "title": "Assistant Professor, Department of Computer Science, Yale University, USA", "url": "https://www.marynel.net" },
+  { "name": "Zhaobo Zheng", "title": "Senior Scientist, Honda Research Institute USA", "url": "" }
 ]

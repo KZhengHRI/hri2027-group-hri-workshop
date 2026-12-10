@@ -9,8 +9,6 @@ const json = (p) => JSON.parse(read(p));
 
 const site = json("data/site.json");
 const dates = json("data/dates.json");
-const organizers = json("data/organizers.json");
-const speakers = json("data/speakers.json");
 const program = json("data/program.json");
 
 const esc = (s) =>
@@ -91,16 +89,38 @@ const programTable = () => {
 const initials = (name) =>
   name.split(/\s+/).filter(Boolean).map((p) => p[0]).slice(0, 2).join("").toUpperCase();
 
-// Looks for static/images/<id>.(jpg|jpeg|png|webp); falls back to initials.
+const PHOTO_EXTS = ["jpg", "jpeg", "png", "webp"];
+const HERO_EXTS = ["jpg", "jpeg", "png", "webp"];
 const slugify = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-function portrait(name, root) {
-  const id = slugify(name);
-  for (const ext of ["jpg", "jpeg", "png", "webp"]) {
-    if (existsSync(join(here, "static/images", `${id}.${ext}`))) {
-      return `<img class="portrait" src="${root}images/${id}.${ext}" alt="Headshot of ${esc(name)}" width="160" height="160" loading="lazy">`;
+
+// Each person has a folder people/<kind>/<slug>/ holding bio.txt and photo.<ext>.
+const assets = [];
+function loadPeople(kind) {
+  return json(`data/${kind}.json`).map((p) => {
+    const id = slugify(p.name);
+    const dir = `people/${kind}/${id}`;
+    const bioPath = join(here, dir, "bio.txt");
+    const bio = existsSync(bioPath) ? read(`${dir}/bio.txt`).trim().split(/\n\s*\n/) : [];
+    const ext = PHOTO_EXTS.find((e) => existsSync(join(here, dir, `photo.${e}`)));
+    let photo = "";
+    if (ext) {
+      photo = `images/${kind}-${id}.${ext}`;
+      assets.push({ from: join(here, dir, `photo.${ext}`), to: photo });
     }
+    return { ...p, id, bio, photo };
+  });
+}
+
+const organizers = loadPeople("organizers");
+const speakers = loadPeople("speakers");
+
+const bioHtml = (p) => p.bio.map((para) => `<p>${esc(para.replace(/\s*\n\s*/g, " "))}</p>`).join("\n");
+
+function portrait(p, root) {
+  if (p.photo) {
+    return `<img class="portrait" src="${root}${p.photo}" alt="Headshot of ${esc(p.name)}" width="160" height="160" loading="lazy">`;
   }
-  return `<div class="portrait placeholder" aria-hidden="true">${esc(initials(name))}</div>`;
+  return `<div class="portrait placeholder" aria-hidden="true">${esc(initials(p.name))}</div>`;
 }
 
 const organizersHtml = (root) =>
@@ -108,7 +128,7 @@ const organizersHtml = (root) =>
   organizers
     .map((o) => {
       const name = o.url ? `<a href="${esc(o.url)}">${esc(o.name)}</a>` : esc(o.name);
-      return `<li class="card">${portrait(o.name, root)}<h3>${name}</h3><p class="affil">${esc(o.title)}</p><p>${esc(o.bio)}</p></li>`;
+      return `<li class="card">${portrait(o, root)}<h3>${name}</h3><p class="affil">${esc(o.title)}</p>${bioHtml(o)}</li>`;
     })
     .join("\n") +
   `\n</ul>`;
@@ -118,12 +138,12 @@ const speakersHtml = (root) =>
     .map((s) => {
       const site_ = s.url ? `<p>Website: <a href="${esc(s.url)}">${esc(s.url)}</a></p>` : "";
       return `<article class="speaker" id="${s.id}">
-${portrait(s.name, root)}
+${portrait(s, root)}
 <div>
 <h2>${esc(s.name)}</h2>
 <p class="affil">${esc(s.title)}</p>
 <p><strong>Talk title:</strong> ${esc(s.talkTitle)}</p>
-<p>${esc(s.bio)}</p>
+${bioHtml(s)}
 ${site_}
 </div>
 </article>`;
@@ -196,11 +216,16 @@ function render(page) {
     ? `<div id="deadline-banner" class="banner" role="status" hidden data-deadlines='${esc(JSON.stringify(next))}'></div>`
     : "";
 
+  const hero = HERO_EXTS.map((e) => `images/hero.${e}`).find((f) => existsSync(join(here, "static", f)));
+  const heroFigure = hero
+    ? `\n<figure class="hero-figure"><img src="${rootLinks}${hero}" alt="${esc(site.heroAlt)}"></figure>`
+    : "";
+
   const intro = isHome
     ? `<section class="hero">
 <h1>${esc(site.title)}</h1>
 <p class="lead">${esc(site.tagline)}<br>${esc(site.dateLine)}</p>
-<p class="actions"><a class="button" href="${rootLinks}call/">Submit a contribution</a> <a class="button secondary" href="${rootLinks}program/">See the program</a></p>
+<p class="actions"><a class="button" href="${rootLinks}call/">Submit a contribution</a> <a class="button secondary" href="${rootLinks}program/">See the program</a></p>${heroFigure}
 </section>`
     : `<h1>${esc(page.heading)}</h1>`;
 
@@ -255,5 +280,9 @@ for (const page of PAGES) {
   writeFileSync(join(dir, "index.html"), render(page));
 }
 cpSync(join(here, "static"), out, { recursive: true });
+for (const a of assets) {
+  mkdirSync(dirname(join(out, a.to)), { recursive: true });
+  cpSync(a.from, join(out, a.to));
+}
 writeFileSync(join(out, ".nojekyll"), "");
 console.log(`Built ${PAGES.length} pages into dist/`);

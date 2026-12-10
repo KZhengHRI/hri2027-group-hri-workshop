@@ -1,0 +1,40 @@
+[
+  {
+    "id": "early-submission",
+    "date": "2027-01-07",
+    "label": "Early submission deadline",
+    "deadline": true,
+    "banner": "Early submissions close"
+  },
+  {
+    "id": "early-notification",
+    "date": "2027-01-21",
+    "label": "Notification for early submissions",
+    "shortLabel": "Early notification"
+  },
+  {
+    "id": "late-submission",
+    "date": "2027-02-04",
+    "label": "Late submission deadline",
+    "deadline": true,
+    "banner": "Late submissions close"
+  },
+  {
+    "id": "late-notification",
+    "date": "2027-02-18",
+    "label": "Notification for late submissions",
+    "shortLabel": "Late notification"
+  },
+  {
+    "id": "workshop",
+    "date": "2027-03-08",
+    "label": "Workshop day at HRI 2027, Santa Clara, California",
+    "shortLabel": "Workshop"
+  },
+  {
+    "id": "conference",
+    "dateText": "March 8 to 12, 2027",
+    "label": "HRI 2027 conference",
+    "homeHidden": true
+  }
+]

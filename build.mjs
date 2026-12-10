@@ -1,0 +1,259 @@
+// Builds the static site into dist/. No dependencies; run with: node build.mjs
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, readdirSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const read = (p) => readFileSync(join(here, p), "utf8");
+const json = (p) => JSON.parse(read(p));
+
+const site = json("data/site.json");
+const dates = json("data/dates.json");
+const organizers = json("data/organizers.json");
+const speakers = json("data/speakers.json");
+const program = json("data/program.json");
+
+const esc = (s) =>
+  String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const fmtDate = (iso) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${MONTHS[m - 1]} ${d}, ${y}`;
+};
+const dateText = (d) => d.dateText ?? fmtDate(d.date);
+// 23:59 Anywhere on Earth is UTC-12.
+const aoe = (d) => `${d.date}T23:59:00-12:00`;
+const byId = (id) => dates.find((d) => d.id === id);
+
+const PAGES = [
+  { slug: "", nav: "Home", file: "home", heading: null },
+  { slug: "call", nav: "Call for Contributions", file: "call", heading: "Call for contributions" },
+  { slug: "program", nav: "Program", file: "program", heading: "Program" },
+  { slug: "speakers", nav: "Speakers", file: "speakers", heading: "Invited speakers" },
+  { slug: "organizers", nav: "Organizers", file: "organizers", heading: "Organizers" },
+  { slug: "contact", nav: "Contact", file: "contact", heading: "Contact and frequently asked questions" },
+];
+
+function dateRow(d, label) {
+  const attr = d.deadline ? ` data-deadline="${aoe(d)}"` : "";
+  return `<tr${attr}><th scope="row">${esc(label)}</th><td class="date">${esc(dateText(d))}</td></tr>`;
+}
+
+const keyDates = () => {
+  const rows = dates
+    .filter((d) => !d.homeHidden)
+    .map((d) => dateRow(d, d.shortLabel ?? d.label))
+    .join("\n");
+  return `<table class="dates"><caption class="sr-only">Key dates</caption>\n<tbody>\n${rows}\n</tbody></table>`;
+};
+
+const allDates = () => {
+  const rows = dates
+    .map((d) => {
+      const attr = d.deadline ? ` data-deadline="${aoe(d)}"` : "";
+      return `<tr${attr}><td class="date">${esc(dateText(d))}</td><td>${esc(d.label)}</td></tr>`;
+    })
+    .join("\n");
+  return `<table class="dates"><thead><tr><th scope="col">Date</th><th scope="col">What happens</th></tr></thead>\n<tbody>\n${rows}\n</tbody></table>`;
+};
+
+const callDates = () => {
+  const cell = (id) => {
+    const d = byId(id);
+    const attr = d.deadline ? ` data-deadline="${aoe(d)}"` : "";
+    return `<td class="date"${attr}>${esc(dateText(d))}</td>`;
+  };
+  return `<table class="dates"><thead><tr><th scope="col"><span class="sr-only">Milestone</span></th><th scope="col">Early round</th><th scope="col">Late round</th></tr></thead>
+<tbody>
+<tr><th scope="row">Submission deadline</th>${cell("early-submission")}${cell("late-submission")}</tr>
+<tr><th scope="row">Notification</th>${cell("early-notification")}${cell("late-notification")}</tr>
+</tbody></table>`;
+};
+
+const deadlineSummary = () =>
+  `Early deadline: ${dateText(byId("early-submission"))}. Late deadline: ${dateText(byId("late-submission"))}. All deadlines are at 23:59 AoE.`;
+
+const programTable = () => {
+  const rows = program
+    .map((r) => {
+      let session = esc(r.session);
+      if (r.speaker) {
+        const s = speakers.find((x) => x.id === r.speaker);
+        session = `${esc(r.session)}: <a href="../speakers/#${s.id}">${esc(s.name)}</a> (${esc(s.title.split(", ").pop())})`;
+      }
+      return `<tr><td data-label="Time">${esc(r.time)}</td><td data-label="Length">${esc(r.length)}</td><td data-label="Session">${session}</td></tr>`;
+    })
+    .join("\n");
+  return `<table class="program"><thead><tr><th scope="col">Time</th><th scope="col">Length</th><th scope="col">Session</th></tr></thead>\n<tbody>\n${rows}\n</tbody></table>`;
+};
+
+const initials = (name) =>
+  name.split(/\s+/).filter(Boolean).map((p) => p[0]).slice(0, 2).join("").toUpperCase();
+
+// Looks for static/images/<id>.(jpg|jpeg|png|webp); falls back to initials.
+const slugify = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function portrait(name, root) {
+  const id = slugify(name);
+  for (const ext of ["jpg", "jpeg", "png", "webp"]) {
+    if (existsSync(join(here, "static/images", `${id}.${ext}`))) {
+      return `<img class="portrait" src="${root}images/${id}.${ext}" alt="Headshot of ${esc(name)}" width="160" height="160" loading="lazy">`;
+    }
+  }
+  return `<div class="portrait placeholder" aria-hidden="true">${esc(initials(name))}</div>`;
+}
+
+const organizersHtml = (root) =>
+  `<ul class="cards">\n` +
+  organizers
+    .map((o) => {
+      const name = o.url ? `<a href="${esc(o.url)}">${esc(o.name)}</a>` : esc(o.name);
+      return `<li class="card">${portrait(o.name, root)}<h3>${name}</h3><p class="affil">${esc(o.title)}</p><p>${esc(o.bio)}</p></li>`;
+    })
+    .join("\n") +
+  `\n</ul>`;
+
+const speakersHtml = (root) =>
+  speakers
+    .map((s) => {
+      const site_ = s.url ? `<p>Website: <a href="${esc(s.url)}">${esc(s.url)}</a></p>` : "";
+      return `<article class="speaker" id="${s.id}">
+${portrait(s.name, root)}
+<div>
+<h2>${esc(s.name)}</h2>
+<p class="affil">${esc(s.title)}</p>
+<p><strong>Talk title:</strong> ${esc(s.talkTitle)}</p>
+<p>${esc(s.bio)}</p>
+${site_}
+</div>
+</article>`;
+    })
+    .join("\n");
+
+const submitButton = () =>
+  site.submissionUrl
+    ? `<a class="button" href="${esc(site.submissionUrl)}">Submit a contribution</a>`
+    : `<a class="button" href="#how">Submit a contribution</a>`;
+
+const submitBlock = () =>
+  site.submissionUrl
+    ? `<p>Submit your extended abstract and video through the <a href="${esc(site.submissionUrl)}">submission form</a>.</p>`
+    : `<p>The submission form will be linked here before the first deadline.</p>`;
+
+const questionsBlock = () =>
+  site.contactEmail
+    ? `<p>Questions about submissions can be sent to the organizers: <a href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a></p>`
+    : `<p>Questions about submissions can be sent to the organizers. The contact address will be published here soon.</p>`;
+
+const contactBlock = () =>
+  site.contactEmail
+    ? `<p>For questions about the workshop or about submissions, please write to the organizers at <a href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a>.</p>`
+    : `<p>For questions about the workshop or about submissions, please write to the organizers. The contact address will be published here soon.</p>`;
+
+const mailingBlock = () =>
+  site.mailingListUrl
+    ? `<p>To hear about deadlines, the final program, and the case collection after the workshop, <a href="${esc(site.mailingListUrl)}">join our mailing list</a>.</p>`
+    : `<p>To hear about deadlines, the final program, and the case collection after the workshop, join our mailing list. The sign-up link will be available soon.</p>`;
+
+function render(page) {
+  const depth = page.slug ? 1 : 0;
+  const root = depth ? "../" : "./";
+  const rootLinks = depth ? "../" : "";
+  const tokens = {
+    root: rootLinks,
+    key_dates: keyDates(),
+    all_dates: allDates(),
+    call_dates: callDates(),
+    deadline_summary: deadlineSummary(),
+    program_table: programTable(),
+    speakers: speakersHtml(rootLinks),
+    organizers: organizersHtml(rootLinks),
+    submit_button: submitButton(),
+    submit_block: submitBlock(),
+    questions_block: questionsBlock(),
+    contact_block: contactBlock(),
+    mailing_block: mailingBlock(),
+    conference_url: site.conferenceUrl,
+    template_url: site.templateUrl,
+  };
+  let body = read(`content/${page.file}.html`).replace(/\{\{(\w+)\}\}/g, (_, k) => {
+    if (!(k in tokens)) throw new Error(`Unknown token {{${k}}} in content/${page.file}.html`);
+    return tokens[k];
+  });
+
+  const isHome = page.slug === "";
+  const pageTitle = isHome ? site.title : `${page.heading} | ${site.title}`;
+  const description = isHome ? site.description : `${page.heading}. ${site.oneLine}`;
+  const nav = PAGES.map((p) => {
+    const href = p.slug ? `${rootLinks}${p.slug}/` : rootLinks || "./";
+    return `<li><a href="${href}"${p === page ? ' aria-current="page"' : ""}>${esc(p.nav)}</a></li>`;
+  }).join("\n");
+
+  const next = dates
+    .filter((d) => d.deadline)
+    .map((d) => ({ text: `${d.banner} ${dateText(d)} at 23:59 AoE`, at: aoe(d) }));
+  const banner = isHome
+    ? `<div id="deadline-banner" class="banner" role="status" hidden data-deadlines='${esc(JSON.stringify(next))}'></div>`
+    : "";
+
+  const intro = isHome
+    ? `<section class="hero">
+<h1>${esc(site.title)}</h1>
+<p class="lead">${esc(site.tagline)}<br>${esc(site.dateLine)}</p>
+<p class="actions"><a class="button" href="${rootLinks}call/">Submit a contribution</a> <a class="button secondary" href="${rootLinks}program/">See the program</a></p>
+</section>`
+    : `<h1>${esc(page.heading)}</h1>`;
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(pageTitle)}</title>
+<meta name="description" content="${esc(description)}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(pageTitle)}">
+<meta property="og:description" content="${esc(description)}">
+<link rel="stylesheet" href="${rootLinks}style.css">
+<script src="${rootLinks}site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="wrap">
+<p class="event-line"><span>${esc(site.title)}</span><br>${esc(site.eventLine)}. <a href="${esc(site.conferenceUrl)}">HRI 2027 conference site</a></p>
+<nav aria-label="Main">
+<ul>
+${nav}
+</ul>
+</nav>
+</div>
+</header>
+${banner}
+<main id="main" class="wrap">
+${intro}
+${body}
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>${esc(site.title)}. ${esc(site.eventLine)}.</p>
+<p><a href="${rootLinks}call/">Call for contributions</a></p>
+<p><a href="${esc(site.conferenceUrl)}">HRI 2027 conference site</a></p>
+</div>
+</footer>
+</body>
+</html>
+`;
+}
+
+const out = join(here, "dist");
+rmSync(out, { recursive: true, force: true });
+mkdirSync(out, { recursive: true });
+for (const page of PAGES) {
+  const dir = page.slug ? join(out, page.slug) : out;
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "index.html"), render(page));
+}
+cpSync(join(here, "static"), out, { recursive: true });
+writeFileSync(join(out, ".nojekyll"), "");
+console.log(`Built ${PAGES.length} pages into dist/`);

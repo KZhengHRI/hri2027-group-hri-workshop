@@ -1,0 +1,10 @@
+[
+  { "time": "9:00", "length": "10 min", "session": "Welcome and framing" },
+  { "time": "9:10", "length": "20 min", "session": "Invited talk", "speaker": "malte-jung" },
+  { "time": "9:30", "length": "60 min", "session": "Videos and discussion I (four cases), with bodystorming" },
+  { "time": "10:30", "length": "20 min", "session": "Coffee break and posters" },
+  { "time": "10:50", "length": "20 min", "session": "Invited talk", "speaker": "hadas-erel" },
+  { "time": "11:10", "length": "60 min", "session": "Videos and discussion II (four cases), with bodystorming" },
+  { "time": "12:10", "length": "20 min", "session": "Report-back and closing" },
+  { "time": "12:30", "length": "", "session": "End" }
+]

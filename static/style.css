@@ -62,7 +62,9 @@ li { margin-bottom: .35rem; }
 
 .hero { padding: 1rem 0 .5rem; }
 .hero-figure { margin: 1.5rem 0 0; }
-.hero-figure img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.hero-figure img, .figure img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.figure { margin: 1.5rem 0; }
+.figure figcaption { margin-top: .5rem; color: var(--muted); font-size: .95rem; }
 .hero h1 { font-size: 2.4rem; margin-top: 1.5rem; }
 .lead { font-size: 1.2rem; color: var(--muted); }
 

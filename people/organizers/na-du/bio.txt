@@ -1,1 +1,1 @@
-Na's research covers human-robot interaction, human-AI teaming, and explainable AI. She publishes regularly at HRI and CHI.
+Na Du is an Assistant Professor of Informatics and Networked Systems at the University of Pittsburgh. Blending human factors, cognitive psychology, and data analytics, she designs and evaluates human-in-the-loop systems across smart cities, automated vehicles, and robotics. She holds a Ph.D. in Industrial and Operations Engineering from the University of Michigan and has received major research support, including an NSF CAREER Award.

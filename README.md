@@ -17,7 +17,7 @@ Static site with no dependencies. `build.mjs` turns the files in `data/` and `co
 | Page prose and FAQ | `content/*.html` |
 | Look and feel | `static/style.css` |
 
-Headshots go in each person's folder under `people/`, as `photo.jpg`. People without one show initials.
+Drop a headshot into a person's folder under `people/` and run `python3 tools/optimize_photos.py` (needs Pillow). People without a photo show initials.
 
 ## Build and preview
 

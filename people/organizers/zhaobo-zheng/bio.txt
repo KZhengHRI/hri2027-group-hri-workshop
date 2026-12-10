@@ -1,1 +1,1 @@
-Zhaobo's research is on estimating human states from multimodal signals during interaction. He co-organized the Workshop on Collective States in Multimodal Interaction at ICMI 2026.
+Zhaobo Zheng is a Senior Scientist at Honda Research Institute USA. His research bridges multimodal machine learning, social signal processing, and human-AI teaming to detect human and group states across automated driving, robotics, and assistive care. He earned his Ph.D. in Mechanical Engineering from Vanderbilt University and his bachelor's degree from Xi'an Jiaotong University.

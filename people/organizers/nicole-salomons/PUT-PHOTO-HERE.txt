@@ -1,3 +1,0 @@
-Add the headshot to this folder as photo.jpg (or photo.png, photo.webp). Square, about 400 x 400 pixels.
-Edit bio.txt for the bio. Separate paragraphs with a blank line.
-Delete this file when done.

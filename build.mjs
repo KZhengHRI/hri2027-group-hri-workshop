@@ -100,7 +100,7 @@ function loadPeople(kind) {
     const id = slugify(p.name);
     const dir = `people/${kind}/${id}`;
     const bioPath = join(here, dir, "bio.txt");
-    const bio = existsSync(bioPath) ? read(`${dir}/bio.txt`).trim().split(/\n\s*\n/) : [];
+    const bio = existsSync(bioPath) ? read(`${dir}/bio.txt`).split("\n").map((l) => l.trim()).filter(Boolean) : [];
     const ext = PHOTO_EXTS.find((e) => existsSync(join(here, dir, `photo.${e}`)));
     let photo = "";
     if (ext) {
@@ -114,7 +114,7 @@ function loadPeople(kind) {
 const organizers = loadPeople("organizers");
 const speakers = loadPeople("speakers");
 
-const bioHtml = (p) => p.bio.map((para) => `<p>${esc(para.replace(/\s*\n\s*/g, " "))}</p>`).join("\n");
+const bioHtml = (p) => p.bio.map((para) => `<p>${esc(para)}</p>`).join("\n");
 
 function portrait(p, root) {
   if (p.photo) {

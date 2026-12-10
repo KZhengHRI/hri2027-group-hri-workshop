@@ -160,14 +160,16 @@ const submitBlock = () =>
     ? `<p>Submit your extended abstract and video through the <a href="${esc(site.submissionUrl)}">submission form</a>.</p>`
     : `<p>The submission form will be linked here before the first deadline.</p>`;
 
+const contactLink = (c) => `${esc(c.name)} (<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>)`;
+
 const questionsBlock = () =>
-  site.contactEmail
-    ? `<p>Questions about submissions can be sent to the organizers: <a href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a></p>`
+  site.contacts.length
+    ? `<p>Questions about submissions can be sent to the organizers: ${site.contacts.map(contactLink).join(" or ")}.</p>`
     : `<p>Questions about submissions can be sent to the organizers. The contact address will be published here soon.</p>`;
 
 const contactBlock = () =>
-  site.contactEmail
-    ? `<p>For questions about the workshop or about submissions, please write to the organizers at <a href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a>.</p>`
+  site.contacts.length
+    ? `<p>For questions about the workshop or about submissions, please write to the organizers:</p>\n<ul>\n${site.contacts.map((c) => `<li>${contactLink(c)}</li>`).join("\n")}\n</ul>`
     : `<p>For questions about the workshop or about submissions, please write to the organizers. The contact address will be published here soon.</p>`;
 
 const mailingBlock = () =>

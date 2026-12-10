@@ -10,5 +10,8 @@
   "templateUrl": "https://www.acm.org/publications/proceedings-template",
   "submissionUrl": "",
   "mailingListUrl": "",
-  "contactEmail": ""
+  "contacts": [
+    { "name": "Nicole Salomons", "email": "n.salomons@imperial.ac.uk" },
+    { "name": "Kumar Akash", "email": "kakash@honda-ri.com" }
+  ]
 }

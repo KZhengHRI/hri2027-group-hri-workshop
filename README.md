@@ -8,7 +8,7 @@ Static site with no dependencies. `build.mjs` turns the files in `data/` and `co
 
 | To change | Edit |
 |---|---|
-| Submission form, mailing list, or contact email links | `data/site.json` (empty values show a "coming soon" sentence) |
+| Submission form link, mailing list link, or contact emails (`contacts`) | `data/site.json` (empty values show a "coming soon" sentence) |
 | Any date (home, call page, dates list, strike-through, banner) | `data/dates.json` |
 | Organizer and speaker bios and headshots | `people/organizers/<name>/` and `people/speakers/<name>/` (see `people/README.txt`) |
 | Organizer and speaker names, titles, homepage links, talk titles | `data/organizers.json`, `data/speakers.json` |

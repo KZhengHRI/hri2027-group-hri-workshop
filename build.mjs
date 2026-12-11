@@ -223,7 +223,7 @@ function render(page) {
 
   const hero = HERO_EXTS.map((e) => `images/hero.${e}`).find((f) => existsSync(join(here, "static", f)));
   const heroImage = hero
-    ? `<img class="hero-art" src="${rootLinks}${hero}" alt="${esc(site.heroAlt)}" width="1899" height="828">`
+    ? `<img class="hero-art" src="${rootLinks}${hero}" alt="${esc(site.heroAlt)}" width="1569" height="828">`
     : "";
 
   const intro = isHome

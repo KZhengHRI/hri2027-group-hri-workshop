@@ -65,9 +65,11 @@ li { margin-bottom: .35rem; }
 .hero-banner:not(.has-art) .hero-text { padding-bottom: 2rem; }
 .hero-text h1 { font-size: 2.4rem; margin: 0 0 .75rem; max-width: 40rem; }
 .hero-art {
-  display: block; width: 100%; max-width: 1500px; margin-left: auto; height: auto;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 14%);
+  display: block; width: 100%; max-width: 1400px; margin: 0 auto; height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%), linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 14%), linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-composite: intersect;
 }
 .site-header nav .nav-extra { margin-left: auto; }
 img { max-width: 100%; height: auto; }
@@ -108,7 +110,7 @@ table.program td:first-child { white-space: nowrap; font-weight: 600; }
   table.program td::before { content: attr(data-label) ": "; color: var(--muted); font-weight: 400; }
   table.program td[data-label="Session"]::before { content: ""; }
   .hero-text h1 { font-size: 1.9rem; }
-  .hero-art { height: 260px; object-fit: cover; object-position: 80% 50%; }
+  .hero-art { height: 260px; object-fit: cover; object-position: 50% 50%; }
   .site-header nav .nav-extra { margin-left: 0; }
 }
 

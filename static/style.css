@@ -60,14 +60,22 @@ li { margin-bottom: .35rem; }
 .banner { background: var(--soft); border-bottom: 1px solid var(--line); text-align: center; padding: .5rem 1.25rem; }
 .banner[hidden] { display: none; }
 
-.hero { padding: 1rem 0 .5rem; }
-.hero-figure { margin: 1.5rem 0 0; }
+.hero-banner { background: #f8e6dd; border-bottom: 1px solid var(--line); overflow: hidden; }
+.hero-text { padding: 2rem 0 1.25rem; }
+.hero-banner:not(.has-art) .hero-text { padding-bottom: 2rem; }
+.hero-text h1 { font-size: 2.4rem; margin: 0 0 .75rem; max-width: 40rem; }
+.hero-art {
+  display: block; width: 100%; max-width: 1500px; margin-left: auto; height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 14%);
+}
+.site-header nav .nav-extra { margin-left: auto; }
 img { max-width: 100%; height: auto; }
-.hero-figure img, .figure img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.figure img { display: block; width: 100%; height: auto; border-radius: 6px; }
 .figure { margin: 1.5rem auto; max-width: 40rem; }
 .figure figcaption { margin-top: .5rem; color: var(--muted); font-size: .95rem; }
-.hero h1 { font-size: 2.4rem; margin-top: 1.5rem; }
 .lead { font-size: 1.2rem; color: var(--muted); }
+.hero-text .lead { color: #4a3f3a; margin-bottom: 1.25rem; }
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
 .button {
@@ -99,7 +107,9 @@ table.program td:first-child { white-space: nowrap; font-weight: 600; }
   table.program td:empty { display: none; }
   table.program td::before { content: attr(data-label) ": "; color: var(--muted); font-weight: 400; }
   table.program td[data-label="Session"]::before { content: ""; }
-  .hero h1 { font-size: 1.9rem; }
+  .hero-text h1 { font-size: 1.9rem; }
+  .hero-art { height: 260px; object-fit: cover; object-position: 80% 50%; }
+  .site-header nav .nav-extra { margin-left: 0; }
 }
 
 .faq details { border-bottom: 1px solid var(--line); padding: .6rem 0; }

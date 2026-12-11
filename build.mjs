@@ -222,17 +222,25 @@ function render(page) {
     : "";
 
   const hero = HERO_EXTS.map((e) => `images/hero.${e}`).find((f) => existsSync(join(here, "static", f)));
-  const heroFigure = hero
-    ? `\n<figure class="hero-figure"><img src="${rootLinks}${hero}" alt="${esc(site.heroAlt)}"></figure>`
+  const heroImage = hero
+    ? `<img class="hero-art" src="${rootLinks}${hero}" alt="${esc(site.heroAlt)}" width="1899" height="828">`
     : "";
 
   const intro = isHome
-    ? `<section class="hero">
+    ? `<section class="hero-banner${hero ? " has-art" : ""}">
+<div class="hero-text"><div class="wrap">
 <h1>${esc(site.title)}</h1>
 <p class="lead">${esc(site.tagline)}<br>${esc(site.dateLine)}</p>
-<p class="actions"><a class="button" href="${rootLinks}call/">Submit a contribution</a> <a class="button secondary" href="${rootLinks}program/">See the program</a></p>${heroFigure}
+<p class="actions"><a class="button" href="${rootLinks}call/">Submit a contribution</a> <a class="button secondary" href="${rootLinks}program/">See the program</a></p>
+</div></div>
+${heroImage}
 </section>`
-    : `<h1>${esc(page.heading)}</h1>`;
+    : "";
+  const heading = isHome ? "" : `<h1>${esc(page.heading)}</h1>\n`;
+  const eventLine = isHome
+    ? ""
+    : `<p class="event-line"><span>${esc(site.title)}</span><br>${esc(site.eventLine)}. <a href="${esc(site.conferenceUrl)}">HRI 2027 conference site</a></p>\n`;
+  const navExtra = isHome ? `\n<li class="nav-extra"><a href="${esc(site.conferenceUrl)}">HRI 2027 conference site</a></li>` : "";
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -251,18 +259,19 @@ function render(page) {
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site-header">
 <div class="wrap">
-<p class="event-line"><span>${esc(site.title)}</span><br>${esc(site.eventLine)}. <a href="${esc(site.conferenceUrl)}">HRI 2027 conference site</a></p>
-<nav aria-label="Main">
+${eventLine}<nav aria-label="Main">
 <ul>
-${nav}
+${nav}${navExtra}
 </ul>
 </nav>
 </div>
 </header>
 ${banner}
-<main id="main" class="wrap">
+<main id="main">
 ${intro}
-${body}
+<div class="wrap">
+${heading}${body}
+</div>
 </main>
 <footer class="site-footer">
 <div class="wrap">

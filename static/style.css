@@ -143,6 +143,7 @@ table.program td:first-child { white-space: nowrap; font-weight: 600; }
 
 .site-footer { border-top: 1px solid var(--line); margin-top: 3rem; padding: 1.25rem 0 2rem; color: var(--muted); font-size: .95rem; }
 .site-footer p { margin: 0 0 .35rem; }
+.site-footer .fineprint { margin-top: 1rem; font-size: .85rem; }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }

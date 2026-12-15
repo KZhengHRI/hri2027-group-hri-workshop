@@ -278,8 +278,7 @@ ${heading}${body}
 <p>${esc(site.title)}. ${esc(site.eventLine)}.</p>
 <p><a href="${rootLinks}call/">Call for contributions</a></p>
 <p><a href="${esc(site.conferenceUrl)}">HRI 2027 conference site</a></p>
-</div>
-</footer>
+${site.imageCredit ? `<p class="fineprint">${esc(site.imageCredit)}</p>` : ""}
 </body>
 </html>
 `;

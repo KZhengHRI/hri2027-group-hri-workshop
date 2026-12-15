@@ -153,6 +153,16 @@ ${site_}
     })
     .join("\n");
 
+const speakerHighlights = (root) =>
+  `<ul class="speaker-row">\n` +
+  speakers
+    .map(
+      (s) =>
+        `<li><a class="speaker-tile" href="${root}speakers/#${s.id}">${portrait(s, root).replace(/alt="[^"]*"/, 'alt=""')}<span><span class="speaker-name">${esc(s.name)}</span><span class="affil">${esc(s.title)}</span></span></a></li>`
+    )
+    .join("\n") +
+  `\n</ul>`;
+
 const submitButton = () =>
   site.submissionUrl
     ? `<a class="button" href="${esc(site.submissionUrl)}">Submit a contribution</a>`
@@ -192,6 +202,7 @@ function render(page) {
     deadline_summary: deadlineSummary(),
     program_table: programTable(),
     speakers: speakersHtml(rootLinks),
+    speaker_highlights: speakerHighlights(rootLinks),
     organizers: organizersHtml(rootLinks),
     submit_button: submitButton(),
     submit_block: submitBlock(),

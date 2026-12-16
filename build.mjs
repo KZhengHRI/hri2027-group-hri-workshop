@@ -33,7 +33,7 @@ const PAGES = [
   { slug: "program", nav: "Program", file: "program", heading: "Program" },
   { slug: "speakers", nav: "Speakers", file: "speakers", heading: "Invited speakers" },
   { slug: "organizers", nav: "Organizers", file: "organizers", heading: "Organizers" },
-  { slug: "contact", nav: "Contact", file: "contact", heading: "Contact and frequently asked questions" },
+  { slug: "contact", nav: "Contact", file: "contact", heading: "Contact and Frequent Q&A" },
 ];
 
 function dateRow(d, label) {

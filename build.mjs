@@ -206,6 +206,26 @@ const mailingBlock = () =>
     ? `<p>To hear about deadlines, the final program, and the case collection after the workshop, <a href="${esc(site.mailingListUrl)}">join our mailing list</a>.</p>`
     : `<p>To hear about deadlines, the final program, and the case collection after the workshop, join our mailing list. The sign-up link will be available soon.</p>`;
 
+const eventJsonLd = () =>
+  JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: site.title,
+    description: site.description,
+    startDate: byId("workshop").date,
+    endDate: byId("workshop").date,
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    eventStatus: "https://schema.org/EventScheduled",
+    location: {
+      "@type": "Place",
+      name: "HRI 2027, Santa Clara, California, USA",
+      address: { "@type": "PostalAddress", addressLocality: "Santa Clara", addressRegion: "CA", addressCountry: "US" },
+    },
+    url: site.siteUrl,
+    superEvent: { "@type": "Event", name: "ACM/IEEE International Conference on Human-Robot Interaction (HRI 2027)", url: site.conferenceUrl },
+    organizer: organizers.map((o) => ({ "@type": "Person", name: o.name })),
+  }).replace(/</g, "\\u003c");
+
 function render(page) {
   const depth = page.slug ? 1 : 0;
   const root = depth ? "../" : "./";
@@ -235,6 +255,7 @@ function render(page) {
   });
 
   const isHome = page.slug === "";
+  const pageUrl = site.siteUrl + (page.slug ? `${page.slug}/` : "");
   const pageTitle = isHome ? site.title : `${page.heading} | ${site.title}`;
   const description = isHome ? site.description : `${page.heading}. ${site.oneLine}`;
   const nav = PAGES.map((p) => {
@@ -250,6 +271,7 @@ function render(page) {
     : "";
 
   const hero = HERO_EXTS.map((e) => `images/hero.${e}`).find((f) => existsSync(join(here, "static", f)));
+  const ogImage = hero ? `\n<meta property="og:image" content="${esc(site.siteUrl + hero)}">\n<meta name="twitter:card" content="summary_large_image">` : "";
   const heroImage = hero
     ? `<img class="hero-art" src="${rootLinks}${hero}" alt="${esc(site.heroAlt)}" width="1569" height="828">`
     : "";
@@ -280,6 +302,8 @@ ${heroImage}
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(pageTitle)}">
 <meta property="og:description" content="${esc(description)}">
+<link rel="canonical" href="${esc(pageUrl)}">${site.googleSiteVerification ? `\n<meta name="google-site-verification" content="${esc(site.googleSiteVerification)}">` : ""}${site.bingSiteVerification ? `\n<meta name="msvalidate.01" content="${esc(site.bingSiteVerification)}">` : ""}
+<meta property="og:url" content="${esc(pageUrl)}">${ogImage}${isHome ? `\n<script type="application/ld+json">${eventJsonLd()}</script>` : ""}
 <link rel="stylesheet" href="${rootLinks}style.css?v=${assetVersion("static/style.css")}">
 <script src="${rootLinks}site.js?v=${assetVersion("static/site.js")}" defer></script>
 </head>
@@ -326,4 +350,12 @@ for (const a of assets) {
   cpSync(a.from, join(out, a.to));
 }
 writeFileSync(join(out, ".nojekyll"), "");
+writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${site.siteUrl}sitemap.xml\n`);
+const lastmod = new Date().toISOString().slice(0, 10);
+writeFileSync(
+  join(out, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    PAGES.map((p) => `  <url><loc>${site.siteUrl}${p.slug ? p.slug + "/" : ""}</loc><lastmod>${lastmod}</lastmod></url>`).join("\n") +
+    `\n</urlset>\n`
+);
 console.log(`Built ${PAGES.length} pages into dist/`);

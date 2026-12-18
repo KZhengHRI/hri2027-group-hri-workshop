@@ -163,6 +163,22 @@ const speakerHighlights = (root) =>
     .join("\n") +
   `\n</ul>`;
 
+// Logos live in logos/<slug>.(png|jpg|jpeg|svg|webp); institutions without a file are skipped.
+const LOGO_EXTS = ["png", "jpg", "jpeg", "svg", "webp"];
+const logoList = () =>
+  json("data/logos.json").flatMap((l) => {
+    const id = slugify(l.name);
+    const ext = LOGO_EXTS.find((e) => existsSync(join(here, "logos", `${id}.${e}`)));
+    if (!ext) return [];
+    assets.push({ from: join(here, "logos", `${id}.${ext}`), to: `images/logo-${id}.${ext}` });
+    return [{ name: l.name, file: `images/logo-${id}.${ext}` }];
+  });
+const logos = logoList();
+const logoRow = (root) =>
+  logos.length
+    ? `<ul class="logo-row">\n${logos.map((l) => `<li><img src="${root}${l.file}" alt="${esc(l.name)}"></li>`).join("\n")}\n</ul>`
+    : "";
+
 const submitButton = () =>
   site.submissionUrl
     ? `<a class="button" href="${esc(site.submissionUrl)}">Submit a contribution</a>`
@@ -203,6 +219,7 @@ function render(page) {
     program_table: programTable(),
     speakers: speakersHtml(rootLinks),
     speaker_highlights: speakerHighlights(rootLinks),
+    logo_row: logoRow(rootLinks),
     organizers: organizersHtml(rootLinks),
     submit_button: submitButton(),
     submit_block: submitBlock(),

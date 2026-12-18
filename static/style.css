@@ -157,6 +157,6 @@ table.program td:first-child { white-space: nowrap; font-weight: 600; }
 .speaker-tile .speaker-name { display: block; font-size: 1.15rem; font-weight: 700; color: var(--accent); }
 .speaker-tile .affil { display: block; font-size: .95rem; line-height: 1.4; }
 
-.logo-row { list-style: none; padding: 0; margin: 1.25rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2.5rem; }
+.logo-row { list-style: none; padding: 0; margin: 1.25rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: 1.75rem 2.75rem; }
 .logo-row li { margin: 0; }
-.logo-row img { display: block; height: 64px; width: auto; max-width: 220px; object-fit: contain; }
+.logo-row img { display: block; height: auto; width: auto; max-height: 96px; max-width: 200px; }
